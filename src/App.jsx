@@ -1,0 +1,91 @@
+import { Routes, Route } from "react-router-dom";
+import MenuNavegacao from "./components/MenuNavegacao";
+import Inicio from "./pages/Inicio";
+import Programacao from "./pages/Programacao";
+import POO from "./pages/POO";
+import BasesDados from "./pages/BasesDados";
+import LigacaoBD from "./pages/LigacaoBD";
+import Desafios from "./pages/Desafios";
+import LaboratorioPAP from "./pages/LaboratorioPAP";
+import Progresso from "./pages/Progresso";
+import Algoritmos from "./pages/programacao/Algoritmos";
+import Variaveis from "./pages/programacao/Variaveis";
+import Decisao from "./pages/programacao/Decisao";
+import Repeticao from "./pages/programacao/Repeticao";
+import Funcoes from "./pages/programacao/Funcoes";
+import ArraysListas from "./pages/programacao/ArraysListas";
+import ClassesObjetos from "./pages/poo/ClassesObjetos";
+import AtributosMetodos from "./pages/poo/AtributosMetodos";
+import Encapsulamento from "./pages/poo/Encapsulamento";
+import Heranca from "./pages/poo/Heranca";
+import Polimorfismo from "./pages/poo/Polimorfismo";
+import AplicacaoPraticaPOO from "./pages/poo/AplicacaoPraticaPOO";
+
+import "./App.css";
+
+function App() {
+  return (
+    <div className="app">
+
+      <MenuNavegacao />
+
+      <Routes>
+        <Route path="/" element={<Inicio />} />
+
+        <Route path="/programacao" element={<Programacao />} />
+
+        <Route path="/poo" element={<POO />} />
+        <Route path="/poo/classes-objetos" element={<ClassesObjetos />} />
+        <Route path="/poo/atributos-metodos" element={<AtributosMetodos />} />
+        <Route path="/poo/encapsulamento" element={<Encapsulamento />} />
+        <Route path="/poo/heranca" element={<Heranca />} />
+        <Route
+          path="/poo/polimorfismo"
+          element={<Polimorfismo />}
+        />
+        <Route
+          path="/poo/aplicacao-pratica"
+          element={<AplicacaoPraticaPOO />}
+        />
+
+        <Route path="/bases-dados" element={<BasesDados />} />
+
+        <Route path="/ligacao-bd" element={<LigacaoBD />} />
+
+        <Route path="/desafios" element={<Desafios />} />
+
+        <Route path="/laboratorio-pap" element={<LaboratorioPAP />} />
+
+        <Route path="/progresso" element={<Progresso />} />
+
+        <Route
+          path="/programacao/algoritmos"
+          element={<Algoritmos />}
+        />
+        <Route
+          path="/programacao/variaveis"
+          element={<Variaveis />}
+        />
+        <Route
+          path="/programacao/decisao"
+          element={<Decisao />}
+        />
+        <Route
+          path="/programacao/repeticao"
+          element={<Repeticao />}
+        />
+        <Route
+          path="/programacao/funcoes"
+          element={<Funcoes />}
+        />
+        <Route
+          path="/programacao/arrays-listas"
+          element={<ArraysListas />}
+        />
+      </Routes>
+
+    </div>
+  );
+}
+
+export default App;

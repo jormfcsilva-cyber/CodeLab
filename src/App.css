@@ -1,0 +1,96 @@
+/* CodeLab — Estilos da aplicação */
+
+.app {
+  min-height: 100vh;
+}
+
+.titulo-principal {
+  color: #174c3c;
+  font-weight: 700;
+}
+
+.subtitulo {
+  color: #50645a;
+}
+
+/* Cartões de aprendizagem */
+
+.cartao-aprendizagem {
+  border: 1px solid #d5e3da;
+  border-radius: 15px;
+  background-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  transition: transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.cartao-aprendizagem:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.cartao-aprendizagem .card-title {
+  color: #18543e;
+  font-weight: 600;
+}
+
+.cartao-aprendizagem .card-text {
+  color: #52645b;
+}
+
+/* Títulos das secções */
+
+.titulo-seccao {
+  color: #18543e;
+  font-weight: 600;
+}
+
+/* Painel de progresso */
+
+.painel-progresso {
+  background-color: #ffffff;
+  border: 1px solid #d5e3da;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* Rodapé CodeLab */
+
+.rodape-codelab {
+  background-color: #18543e;
+  color: #ffffff;
+  text-align: center;
+  padding: 25px 15px;
+  font-size: 0.9rem;
+}
+
+.rodape-codelab p:last-child {
+  color: #c5dbd0;
+}
+
+/* Cartões dos temas de aprendizagem */
+
+.cartao-tema {
+  border: 1px solid #d5e3db;
+  border-radius: 15px;
+  background-color: white;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+  transition: transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.cartao-tema:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+.cartao-tema .card-title {
+  color: #18543e;
+  font-weight: 600;
+}
+
+.cartao-tema .card-text {
+  color: #52645c;
+  font-size: 0.95rem;
+}
