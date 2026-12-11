@@ -20,6 +20,12 @@ import Encapsulamento from "./pages/poo/Encapsulamento";
 import Heranca from "./pages/poo/Heranca";
 import Polimorfismo from "./pages/poo/Polimorfismo";
 import AplicacaoPraticaPOO from "./pages/poo/AplicacaoPraticaPOO";
+import ConceitosFundamentais from "./pages/basesdados/ConceitosFundamentais";
+import ModeloER from "./pages/basesdados/ModeloER";
+import ModeloRelacional from "./pages/basesdados/ModeloRelacional";
+import SQLDDL from "./pages/basesdados/SQLDDL";
+
+
 
 import "./App.css";
 
@@ -49,6 +55,14 @@ function App() {
         />
 
         <Route path="/bases-dados" element={<BasesDados />} />
+        <Route path="/bases-dados/conceitos-fundamentais"
+          element={<ConceitosFundamentais />} />
+        <Route path="/bases-dados/modelo-er" element={<ModeloER />}
+        />
+        <Route path="/bases-dados/modelo-relacional"
+          element={<ModeloRelacional />} />
+        <Route path="/bases-dados/sql-ddl" element={<SQLDDL />} />
+
 
         <Route path="/ligacao-bd" element={<LigacaoBD />} />
 
@@ -82,6 +96,7 @@ function App() {
           path="/programacao/arrays-listas"
           element={<ArraysListas />}
         />
+
       </Routes>
 
     </div>

@@ -1,65 +1,130 @@
+
+import { useState } from "react";
+
+import {
+    Container,
+    Row,
+    Col,
+    Alert,
+    Button
+} from "react-bootstrap";
+
 import {
     FaDatabase,
-    FaSitemap,
-    FaTable,
-    FaFileCode,
-    FaTerminal,
-    FaShoppingCart
+    FaArrowLeft
 } from "react-icons/fa";
 
-import ModuloEmDesenvolvimento
-    from "../components/ModuloEmDesenvolvimento";
+import {
+    Link,
+    useNavigate
+} from "react-router-dom";
 
-const temas = [
-    {
-        id: 1,
-        titulo: "Conceitos fundamentais",
-        descricao: "Dados, informação, bases de dados e SGBD.",
-        icone: FaDatabase
-    },
-    {
-        id: 2,
-        titulo: "Modelo Entidade-Relacionamento",
-        descricao: "Entidades, atributos, relações e cardinalidades.",
-        icone: FaSitemap
-    },
-    {
-        id: 3,
-        titulo: "Modelo relacional",
-        descricao: "Tabelas, chaves primárias, chaves estrangeiras e normalização.",
-        icone: FaTable
-    },
-    {
-        id: 4,
-        titulo: "Linguagem SQL — DDL",
-        descricao: "Criação, alteração e eliminação de estruturas.",
-        icone: FaFileCode
-    },
-    {
-        id: 5,
-        titulo: "Linguagem SQL — DML",
-        descricao: "Consulta, inserção, atualização e eliminação de dados.",
-        icone: FaTerminal
-    },
-    {
-        id: 6,
-        titulo: "Aplicação prática",
-        descricao: "Modelação e criação da base de dados do CodeLab Shop.",
-        icone: FaShoppingCart
-    }
-];
+import CartaoTema from "../components/CartaoTema";
+import temasBasesDados from "../data/basesDados";
 
 function BasesDados() {
 
+    const navigate = useNavigate();
+
+    const [temaSelecionado, setTemaSelecionado] =
+        useState(null);
+
     return (
 
-        <ModuloEmDesenvolvimento
-            titulo="Bases de Dados"
-            subtitulo="Modelação de dados e linguagem SQL"
-            descricao="Aprende a modelar, criar, consultar e manipular bases de dados relacionais."
-            icone={FaDatabase}
-            temas={temas}
-        />
+        <Container className="py-4">
+
+            <div className="text-center mb-4">
+
+                <FaDatabase size={60} color="#247650" />
+
+                <h1 className="titulo-principal mt-3">
+                    Bases de Dados
+                </h1>
+
+                <p className="lead">
+                    Modelação de dados e linguagem SQL
+                </p>
+
+                <p>
+                    Aprende a modelar, criar, consultar
+                    e manipular bases de dados relacionais.
+                </p>
+
+            </div>
+
+            <h2 className="text-center mb-4">
+                Temas de aprendizagem
+            </h2>
+
+            <Row className="g-4">
+
+                {temasBasesDados.map(tema => (
+
+                    <Col
+                        key={tema.id}
+                        xs={12}
+                        md={6}
+                        lg={4}
+                    >
+
+                        <CartaoTema
+                            icone={tema.icone}
+                            titulo={tema.titulo}
+                            descricao={tema.descricao}
+                            onAprender={() => {
+
+                                if (
+                                    tema.caminho &&
+                                    tema.disponivel
+                                ) {
+                                    navigate(tema.caminho);
+                                } else {
+                                    setTemaSelecionado(tema);
+                                }
+
+                            }}
+                        />
+
+                    </Col>
+
+                ))}
+
+            </Row>
+
+            {temaSelecionado && (
+
+                <Alert
+                    variant="info"
+                    className="mt-4"
+                    dismissible
+                    onClose={() => setTemaSelecionado(null)}
+                >
+
+                    <strong>
+                        {temaSelecionado.titulo}
+                    </strong>
+
+                    <p className="mb-0 mt-2">
+                        Este tema encontra-se em desenvolvimento
+                        e será disponibilizado numa próxima
+                        atualização do CodeLab.
+                    </p>
+
+                </Alert>
+
+            )}
+
+            <Button
+                as={Link}
+                to="/"
+                variant="outline-success"
+                className="mt-4"
+            >
+                <FaArrowLeft className="me-2" />
+                Voltar ao início
+            </Button>
+
+        </Container>
 
     );
 }
