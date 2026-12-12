@@ -27,6 +27,14 @@ import SQLDDL from "./pages/basesdados/SQLDDL";
 import SQLDML from "./pages/basesdados/SQLDML";
 import AplicacaoPraticaBD
   from "./pages/basesdados/AplicacaoPraticaBD";
+import ArquiteturaAplicacoes
+  from "./pages/ligacaobd/ArquiteturaAplicacoes";
+import TecnologiasAcessoDados
+  from "./pages/ligacaobd/TecnologiasAcessoDados";
+import OperacoesCRUD from "./pages/ligacaobd/OperacoesCRUD";
+import RestAPI from "./pages/ligacaobd/RestAPI";
+import SegurancaErros from "./pages/ligacaobd/SegurancaErros";
+import AplicacaoFullStack from "./pages/ligacaobd/AplicacaoFullStack";
 
 
 
@@ -76,7 +84,28 @@ function App() {
         />
 
         <Route path="/ligacao-bd" element={<LigacaoBD />} />
-
+        <Route path="/ligacao-bd/arquitetura"
+          element={<ArquiteturaAplicacoes />} />
+        <Route
+          path="/ligacao-bd/tecnologias-acesso-dados"
+          element={<TecnologiasAcessoDados />}
+        />
+        <Route
+          path="/ligacao-bd/crud"
+          element={<OperacoesCRUD />}
+        />
+        <Route
+          path="/ligacao-bd/rest-api"
+          element={<RestAPI />}
+        />
+        <Route
+          path="/ligacao-bd/full-stack"
+          element={<AplicacaoFullStack />}
+        />
+        <Route
+          path="/ligacao-bd/seguranca-erros"
+          element={<SegurancaErros />}
+        />
         <Route path="/desafios" element={<Desafios />} />
 
         <Route path="/laboratorio-pap" element={<LaboratorioPAP />} />
