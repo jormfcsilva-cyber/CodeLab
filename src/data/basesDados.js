@@ -47,7 +47,7 @@ const temasBasesDados = [
         descricao: "Consulta, inserção, atualização e eliminação de dados.",
         icone: FaTerminal,
         caminho: "/bases-dados/sql-dml",
-        disponivel: false
+        disponivel: true
     },
     {
         id: 6,
@@ -55,7 +55,7 @@ const temasBasesDados = [
         descricao: "Modelação e criação da base de dados do CodeLab Shop.",
         icone: FaShoppingCart,
         caminho: "/bases-dados/aplicacao-pratica",
-        disponivel: false
+        disponivel: true
     }
 ];
 

@@ -24,6 +24,9 @@ import ConceitosFundamentais from "./pages/basesdados/ConceitosFundamentais";
 import ModeloER from "./pages/basesdados/ModeloER";
 import ModeloRelacional from "./pages/basesdados/ModeloRelacional";
 import SQLDDL from "./pages/basesdados/SQLDDL";
+import SQLDML from "./pages/basesdados/SQLDML";
+import AplicacaoPraticaBD
+  from "./pages/basesdados/AplicacaoPraticaBD";
 
 
 
@@ -61,8 +64,16 @@ function App() {
         />
         <Route path="/bases-dados/modelo-relacional"
           element={<ModeloRelacional />} />
-        <Route path="/bases-dados/sql-ddl" element={<SQLDDL />} />
-
+        <Route path="/bases-dados/sql-ddl"
+          element={<SQLDDL />} />
+        <Route
+          path="/bases-dados/sql-dml"
+          element={<SQLDML />}
+        />
+        <Route
+          path="/bases-dados/aplicacao-pratica"
+          element={<AplicacaoPraticaBD />}
+        />
 
         <Route path="/ligacao-bd" element={<LigacaoBD />} />
 
