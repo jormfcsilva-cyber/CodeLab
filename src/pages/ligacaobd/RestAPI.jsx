@@ -25,7 +25,7 @@ import { Link } from "react-router-dom";
 
 import SimuladorAPI from "../../components/SimuladorAPI";
 import Questionario from "../../components/Questionario";
-import questionarioRESTAPI from "../../data/questionarioRESTAPI";
+import questionarioRESTAPI from "../../data/questionarioRestAPI";
 
 function DiagramaREST() {
     return (
