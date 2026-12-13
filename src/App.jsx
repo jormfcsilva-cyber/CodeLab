@@ -35,8 +35,13 @@ import OperacoesCRUD from "./pages/ligacaobd/OperacoesCRUD";
 import RestAPI from "./pages/ligacaobd/RestAPI";
 import SegurancaErros from "./pages/ligacaobd/SegurancaErros";
 import AplicacaoFullStack from "./pages/ligacaobd/AplicacaoFullStack";
-
-
+import IdeiaAnteprojeto from "./pages/laboratoriopap/IdeiaAnteprojeto";
+import PlaneamentoGantt
+  from "./pages/laboratoriopap/PlaneamentoGantt";
+import AnaliseModelacao
+  from "./pages/laboratoriopap/AnaliseModelacao";
+import DesenvolvimentoGitHub
+  from "./pages/laboratoriopap/DesenvolvimentoGitHub";
 
 import "./App.css";
 
@@ -109,7 +114,23 @@ function App() {
         <Route path="/desafios" element={<Desafios />} />
 
         <Route path="/laboratorio-pap" element={<LaboratorioPAP />} />
+        <Route
+          path="/laboratorio-pap/ideia-anteprojeto"
+          element={<IdeiaAnteprojeto />}
+        />
+        <Route
+          path="/laboratorio-pap/planeamento-gantt"
+          element={<PlaneamentoGantt />}
+        />
+        <Route
+          path="/laboratorio-pap/analise-modelacao"
+          element={<AnaliseModelacao />}
+        />
 
+        <Route
+          path="/laboratorio-pap/desenvolvimento-github"
+          element={<DesenvolvimentoGitHub />}
+        />
         <Route path="/progresso" element={<Progresso />} />
 
         <Route
