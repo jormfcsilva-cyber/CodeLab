@@ -142,3 +142,23 @@ export async function importarJSON(ficheiro) {
 
     return JSON.parse(conteudo);
 }
+
+// Checklist do relatório: conserva a chave da primeira implementação.
+export const tarefasRelatorio = ["Capa", "Índices", "Agradecimentos", "Resumo e abstract", "Introdução e objetivos", "Caracterização do projeto", "Tecnologias utilizadas", "Cronograma e Gantt", "Diagramas e modelação", "Logótipo e protótipo", "Base de dados", "Arquitetura", "Documentação da implementação", "Testes e resultados", "Apreciação crítica e conclusão", "Referências bibliográficas", "Manuais e anexos", "Autoavaliação"];
+export const CHAVE_RELATORIO = "codelab-pap-relatorio-checklist-v1";
+export function validarRelatorio(dados) {
+    if (!dados || typeof dados !== "object" || Array.isArray(dados)) throw new Error("Checklist inválida.");
+    const limpo = {};
+    for (const [k,v] of Object.entries(dados)) {
+        if (!/^(0|[1-9][0-9]*)$/.test(k) || Number(k) >= tarefasRelatorio.length || !["feito","pendente","na"].includes(v)) throw new Error("Estado inválido na checklist.");
+        limpo[k] = v;
+    }
+    return limpo;
+}
+export function lerRelatorio() {
+    const bruto = localStorage.getItem(CHAVE_RELATORIO);
+    return bruto === null ? {} : validarRelatorio(JSON.parse(bruto));
+}
+export function guardarRelatorio(dados) {
+    localStorage.setItem(CHAVE_RELATORIO, JSON.stringify(validarRelatorio(dados)));
+}

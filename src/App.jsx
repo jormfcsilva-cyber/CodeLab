@@ -42,6 +42,8 @@ import AnaliseModelacao
   from "./pages/laboratoriopap/AnaliseModelacao";
 import DesenvolvimentoGitHub
   from "./pages/laboratoriopap/DesenvolvimentoGitHub";
+import RelatorioDefesa
+  from "./pages/laboratoriopap/RelatorioDefesa";
 
 import "./App.css";
 
@@ -131,6 +133,11 @@ function App() {
           path="/laboratorio-pap/desenvolvimento-github"
           element={<DesenvolvimentoGitHub />}
         />
+        <Route
+          path="/laboratorio-pap/relatorio-defesa"
+          element={<RelatorioDefesa />}
+        />
+
         <Route path="/progresso" element={<Progresso />} />
 
         <Route

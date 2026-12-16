@@ -1,3 +1,4 @@
+import { lerRelatorio, guardarRelatorio, validarRelatorio, CHAVE_RELATORIO } from "../services/servicoPAP";
 
 import { useState, useEffect } from "react";
 
@@ -17,9 +18,10 @@ function lerProgresso() {
 
 // Formato de cópia de segurança, independente do navegador.
 export function validarCopiaProgresso(copia) {
-    if (!copia || copia.aplicacao !== "CodeLab" || copia.versao !== 1 || !Array.isArray(copia.resultados)) {
+    if (!copia || copia.aplicacao !== "CodeLab" || ![1, 2].includes(copia.versao) || !Array.isArray(copia.resultados)) {
         throw new Error("Ficheiro de progresso CodeLab inválido ou incompatível.");
     }
+    if (copia.versao === 2) validarRelatorio(copia.relatorioPAP);
     return copia.resultados.map((r, i) => {
         if (!r || typeof r.id !== "string" || !r.id.trim() ||
             typeof r.tema !== "string" || !r.tema.trim() ||
@@ -113,7 +115,7 @@ function useProgresso() {
     }
 
     function exportarProgresso() {
-        return { aplicacao: "CodeLab", versao: 1, dataExportacao: new Date().toISOString(), resultados: lerProgresso() };
+        return { aplicacao: "CodeLab", versao: 2, relatorioPAP: lerRelatorio(), dataExportacao: new Date().toISOString(), resultados: lerProgresso() };
     }
 
     function importarProgresso(copia) {
@@ -123,8 +125,21 @@ function useProgresso() {
         const existentes = bruto === null ? [] : JSON.parse(bruto);
         if (!Array.isArray(existentes)) throw new Error("Os dados locais não são válidos. Importação cancelada.");
         const { resultados, importados, duplicados } = combinarProgresso(existentes, novos);
+        const anteriorRelatorio = localStorage.getItem(CHAVE_RELATORIO);
+        if (copia.versao === 2) lerRelatorio(); // não substituir dados locais inválidos
+        try {
+            if (copia.versao === 2) guardarRelatorio(copia.relatorioPAP);
+            if (importados) localStorage.setItem(CHAVE, JSON.stringify(resultados));
+        } catch (erro) {
+            if (copia.versao === 2) {
+                try {
+                    if (anteriorRelatorio === null) localStorage.removeItem(CHAVE_RELATORIO);
+                    else localStorage.setItem(CHAVE_RELATORIO, anteriorRelatorio);
+                } catch { throw new Error("Falha de armazenamento; verifica os dados locais."); }
+            }
+            throw erro;
+        }
         if (importados) {
-            localStorage.setItem(CHAVE, JSON.stringify(resultados));
             setProgresso(resultados);
             window.dispatchEvent(new Event("codelab-progresso-atualizado"));
         }

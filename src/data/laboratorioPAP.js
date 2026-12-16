@@ -60,7 +60,7 @@ const temasLaboratorioPAP = [
             "Elaboração do relatório, apresentação e defesa do projeto.",
         icone: FaGraduationCap,
         rota: "/laboratorio-pap/relatorio-defesa",
-        disponivel: false
+        disponivel: true
     }
 ];
 
